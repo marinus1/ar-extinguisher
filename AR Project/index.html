@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AR Fire Extinguisher Training</title>
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.1.1/model-viewer.min.js"></script>
+    <style>
+        body, html { margin: 0; padding: 0; width: 100vw; height: 100vh; font-family: Arial, sans-serif; overflow: hidden; }
+        model-viewer { width: 100%; height: 100%; background-color: #f5f5f5; }
+        .hotspot-btn { width: 28px; height: 28px; border-radius: 50%; border: 2px solid white; background-color: #e53935; color: white; font-weight: bold; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.5); font-size: 14px; display: flex; align-items: center; justify-content: center; outline: none; }
+        .ar-card { background: #ffffff; border-radius: 8px; padding: 12px; width: 220px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); display: none; color: #212121; font-size: 13px; line-height: 1.4; border-left: 4px solid #e53935; }
+        .hotspot-btn:focus + .ar-card, .hotspot-btn:hover + .ar-card { display: block; }
+        .launch-ar-zone { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); background: #e53935; color: white; padding: 16px 32px; border-radius: 30px; border: none; font-weight: bold; font-size: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.4); letter-spacing: 0.5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <model-viewer src="fire_extinguisher.glb" ar ar-modes="webxr scene-viewer quick-look" camera-controls shadow-intensity="1.5" camera-orbit="0deg 75deg 105%">
+        <button class="hotspot-btn" slot="hotspot-gauge" data-position="0.0 0.47 0.12" data-normal="0.0 0.0 1.0">1</button>
+        <div class="ar-card">
+            <strong>1. Pressure Gauge Check</strong><br>
+            Verify the needle points strictly to the green sector. If it is left (low pressure) or right (overcharged), swap the unit out immediately.
+        </div>
+        <button class="hotspot-btn" slot="hotspot-pin" data-position="-0.03 0.54 0.03" data-normal="-1.0 0.0 0.0">2</button>
+        <div class="ar-card">
+            <strong>2. Safety Pin & Pull Seal</strong><br>
+            The steel pin locks the handle to prevent accidental discharge. Ensure the plastic tamper tie is completely unbroken during monthly checks.
+        </div>
+        <button slot="ar-button" class="launch-ar-zone">📳 START AR TRAINING</button>
+    </model-viewer>
+</body>
+</html>
